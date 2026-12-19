@@ -60,12 +60,13 @@ build:
         chmod +x $PREFIX/bin/pwsh
 
 requirements:
+  build:
+    - if: osx and x86_64
+      then: ${{ stdlib("c") }}
   run:
     - if: linux
       then:
         - icu
-    - if: osx and x86_64
-      then: __osx >=14.0  # Minimum deployment target of the upstream Intel binary.
 
 
 tests:

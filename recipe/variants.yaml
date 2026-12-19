@@ -1,0 +1,7 @@
+# Minimum deployment target of the upstream Intel binary.
+c_stdlib:
+  - if: osx and x86_64
+    then: macosx_deployment_target
+c_stdlib_version:
+  - if: osx and x86_64
+    then: "14.0"
