@@ -42,7 +42,7 @@ source:
         target_directory: powershell
 
 build:
-  number: 0
+  number: 1
   script:
     - if: win
       then: |
