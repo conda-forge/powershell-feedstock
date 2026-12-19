@@ -35,12 +35,14 @@ source:
       - url: https://github.com/PowerShell/PowerShell/releases/download/v${{ version }}/powershell-${{ version }}-osx-arm64.tar.gz
         sha256: 76449f078f30193fce9cdf6610b77fda14f4224cafcbdf230245ec0dab9ef10d
         target_directory: powershell
-
+  - if: osx and x86_64
+    then:
+      - url: https://github.com/PowerShell/PowerShell/releases/download/v${{ version }}/powershell-${{ version }}-osx-x64.tar.gz
+        sha256: 61906bf8f407ef5cc263874c904c551d69fbb61d42dbd8f848a461ec47bf68b5
+        target_directory: powershell
 
 build:
-  number: 0
-  skip:
-    - osx and x86_64  # Skip Intel macOS for now
+  number: 1
   script:
     - if: win
       then: |
@@ -58,6 +60,9 @@ build:
         chmod +x $PREFIX/bin/pwsh
 
 requirements:
+  build:
+    - if: osx
+      then: ${{ stdlib("c") }}
   run:
     - if: linux
       then:
