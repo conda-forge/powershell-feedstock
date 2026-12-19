@@ -61,7 +61,7 @@ build:
 
 requirements:
   build:
-    - if: osx and x86_64
+    - if: osx
       then: ${{ stdlib("c") }}
   run:
     - if: linux
